@@ -121,15 +121,7 @@ async function handleAddClick() {
 
 function initialize() {
   userId = new URLSearchParams(window.location.search).get("id");
-  const embedded = document.getElementById("profile-data");
-  if (embedded) {
-    userData = JSON.parse(embedded.textContent);
-    updateUI(userData);
-  } else if (userId) {
-    fetchUserData(userId);
-  } else {
-    displayError("No user ID provided in URL");
-  }
+  userId ? fetchUserData(userId) : displayError("No user ID provided in URL");
   el.add?.addEventListener("click", handleAddClick);
 }
 

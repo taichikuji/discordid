@@ -17,7 +17,6 @@ export default async req => {
   
   try {
     const res = await fetch(`https://discord.com/api/v10/users/${userId}`, {
-      signal: req.signal,
       headers: {
         Accept: "application/json",
         Authorization: `Bot ${process.env.DISCORD_API_KEY}`,
