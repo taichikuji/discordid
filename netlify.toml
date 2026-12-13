@@ -6,12 +6,12 @@
 [build.environment]
     BUN_VERSION = "1.4.2"
 
-[functions.fetch]
+[functions.profile]
     included_files = ["dist/index.html"]
 
 [[redirects]]
     from = "/"
-    to = "/.netlify/functions/fetch?id=:id&view=profile"
+    to = "/.netlify/functions/profile?id=:id"
     query = { id = ":id" }
     status = 200
     force = true
